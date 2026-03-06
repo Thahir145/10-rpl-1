@@ -1,21 +1,28 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF+7">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>X RPL 1</title>
     <link rel="icon" type="image/png" href="gambar/gambar utama rpl1/rpl.png" />
     <link rel="stylesheet" href="style.css">
     
 
+
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+
+<h1></h1>
+
+
 </head>
 
 
 
-<nav class="navbar">
+<body> <nav class="navbar">
     <div class="nav-container">
         <div class="nav-logo">X RPL 1</div>
-        <ul class="nav-links">
+        <ul id="menu-list" class="nav-links hidden">
             <li><a href="#">Home</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#activities">Activities</a></li>
@@ -23,40 +30,22 @@
             <li><a href="#Statistics">Statistics</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
+        
+        <div class="menu-icon" id="menu-icon">
+            <i class="ph ph-sort-ascending"></i>
+        </div>
     </div>
 </nav>
 
 
 
 
-<body>
 
 
-    <div style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
-    <audio id="myAudio" loop>
-        <source src="audio folder/Lagu turu tapi chill version  undertale it's showtime Lofi [Loopable].mp3" type="audio/mpeg">
-        Browser kamu tidak mendukung audio.
-    </audio>
-    <button onclick="togglePlay()" id="audioBtn" style="padding: 10px; border-radius: 50%; cursor: pointer;">
-        Play Musik 🎵
-    </button>
-</div>
 
-<script>
-    var audio = document.getElementById("myAudio");
-    var btn = document.getElementById("audioBtn");
+    
 
-    function togglePlay() {
-        if (audio.paused) {
-            audio.play();
-            btn.innerHTML = "Pause Musik ⏸️";
-        } else {
-            audio.pause();
-            btn.innerHTML = "Play Musik 🎵";
-        }
-    }
 </script>
-
     
 
     <div class="hero">
@@ -482,7 +471,7 @@
     <p>Created with ❤️ by <b>Thahir Annafis</b> & X RPL 1 Team | © 2026 SMKN 9</p>
 </footer>
 
-
+<script src="script.js"></script>
 </body>
 </html>
 

@@ -504,21 +504,42 @@ html {
 }
 
 /* Responsif buat HP */
-@media screen and (max-width: 768px) {
-    .nav-links {
-        display: none; /* Kita sembunyikan menu di HP agar tidak penuh */
-    }
-    .navbar {
-        width: auto;
-        padding: 10px 20px;
-    }
+
+
+
+
+
+nav ul li a:hover {
+  color: orangered;
+  border-bottom: 1px solid orangered;
 }
 
+.menu-icon {
+  /* background-color: tomato; */
+  font-size: 40px;
+  display: none;
+}
 
+@media only screen and (max-width: 768px) {
+    nav {
+        flex-wrap: wrap;
+    }
+  nav ul {
+    flex-direction: column;
+    width: 50%;
+  }
 
+  nav ul.hidden {
+    display: none;
+  }
 
-
-
+  .menu-icon {
+    display: flex;
+    align-items: center;
+    
+    
+  }
+}
 
 
 
