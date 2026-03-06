@@ -1,0 +1,528 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1a1a1a;
+    color: white;
+}
+
+/* HERO SECTION */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 60vh; /* 60% tinggi layar */
+    background-image: url("gambar/gambar kegiatan/foto bareng buk senty.jpeg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 5vw, 3rem); /* Ukuran teks fleksibel */
+    color: #ffea00;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url("gambar/gambar utama rpl1/blue and purple.webp");
+    background-size: cover;
+    background-attachment: fixed;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.top-info {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap; /* Supaya logo turun kalau layar sempit */
+    gap: 20px;
+    margin: 40px 0;
+}
+
+/* CARD SYSTEM (Untuk Foto Murid/Guru) */
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 20px;
+    transition: 0.3s;
+    width: 250px; /* Lebar card */
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    transform: scale(1.07);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.foto-orang, .foto-murid, .logo-img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+
+}
+
+
+
+.nama { margin-top: 15px; font-size: 1.2rem; }
+.jabatan { color: #ccc; font-size: 0.9rem; margin-top: 5px; }
+
+/* GRID UNTUK MURID-MURID */
+
+.grid-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px 0;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: #444;
+    margin: 50px 0;
+}
+
+/* RESPONSIVE MODE (HP) */
+@media screen and (max-width: 768px) {
+    .top-info {
+        flex-direction: column; /* Tumpuk atas-bawah di HP */
+    }
+    
+    .side-logo {
+        order: 2; /* Pindahkan logo ke bawah guru di HP */
+    }
+
+    .card {
+        width: 100%; /* Card melebar penuh di HP agar rapi */
+        max-width: 300px;
+    }
+    
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+}
+
+
+/* CSS KHUSUS SECTION KEGIATAN */
+.grid-kegiatan {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px 0;
+}
+
+.card-kegiatan {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    overflow: hidden; 
+    transition: 0.4s ease;
+    width: 100%;
+    max-width: 450px; /* Lebih lebar dari card murid agar mantap */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center; /* Teks keterangan rata kiri */
+}
+
+.card-kegiatan:hover {
+    
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+.bingkai-foto {
+    width: 100%;
+    height: 250px; 
+    overflow: hidden;
+}
+
+.bingkai-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Foto otomatis pas meski ukurannya beda-beda */
+    transition: 0.5s;
+}
+
+.card-kegiatan:hover .bingkai-foto img {
+    transform: scale(1.1); /* Efek zoom pas kursor masuk */
+}
+
+.info-kegiatan {
+    padding: 20px;
+}
+
+.info-kegiatan h3 {
+    color: #ffea00; /* Warna kuning khas kelas kamu */
+    margin-bottom: 5px;
+    font-size: 1.2rem;
+    text-transform: capitalize;
+}
+
+.info-kegiatan p {
+    color: #ccc;
+    font-size: 0.9rem;
+}
+
+/* Responsif untuk HP */
+@media screen and (max-width: 600px) {
+    .card-kegiatan {
+        max-width: 95%; /* Di HP hampir memenuhi lebar layar */
+    }
+    .bingkai-foto {
+        height: 180px;
+    }
+}
+
+
+
+/* ========================================================
+   CSS KHUSUS SECTION JADWAL (PORTRAIT 3:4)
+   ======================================================== */
+
+.grid-jadwal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 50px 20px;
+}
+
+.card-jadwal {
+    position: relative;        /* Supaya teks overlay menempel di dalam kartu */
+    width: 300px;              /* Lebar kotak */
+    height: 400px;             /* Tinggi kotak (Rasio 3:4) */
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    overflow: hidden;          /* Potong gambar yang keluar dari kotak */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+/* Efek Membesar & Naik saat Kursor Mendekat */
+.card-jadwal:hover {
+    
+    border-color: #ffea00;                    /* Border berubah jadi kuning */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+}
+
+.foto-jadwal {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;         /* Gambar mengisi kotak tanpa gepeng */
+    object-position: top;      /* Fokus ke bagian atas jadwal agar judul terbaca */
+    transition: 0.5s ease;
+}
+
+/* Efek Zoom Gambar di dalam saat Hover */
+.card-jadwal:hover .foto-jadwal {
+    transform: scale(1.1);     /* Gambar nge-zoom sedikit */
+    filter: brightness(0.6);   /* Gambar menggelap agar teks kuning lebih kontras */
+}
+
+/* Teks Deskripsi Kuning di Bawah Gambar */
+.overlay-jadwal {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.8); /* Background hitam transparan */
+    color: #ffea00 !important;      /* WARNA KUNING TETAP (AWET) */
+    padding: 15px 0;
+    font-weight: bold;
+    text-align: center;
+    font-size: 0.95rem;
+    z-index: 10;
+    letter-spacing: 1px;
+    text-transform: uppercase;      /* Biar terlihat lebih tegas */
+}
+
+/* Responsive untuk HP agar tidak kekecilan */
+@media screen and (max-width: 600px) {
+    .card-jadwal {
+        width: 90%;
+        max-width: 320px;
+        height: 420px;
+    }
+}
+
+
+
+
+
+
+
+
+/* ========================================================
+   CSS KHUSUS SECTION STATISTIK (IDE 1)
+   ======================================================== */
+
+.stats-section {
+    padding: 60px 20px;
+    /* Background berbeda: Gradient Biru Gelap ke Ungu */
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    border-radius: 30px;
+    margin: 40px 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.stats-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.stat-box {
+    background: rgba(255, 255, 255, 0.1); /* Efek Kaca */
+    backdrop-filter: blur(10px);        /* Blur Background */
+    padding: 30px;
+    border-radius: 25px;
+    width: 220px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: 0.4s ease;
+}
+
+.stat-box:hover {
+    transform: scale(1.1) rotate(2deg); /* Efek membesar & sedikit miring */
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #ffea00;
+}
+
+.stat-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.stat-number {
+    font-size: 2.8rem;
+    color: #ffea00; /* Kuning khas kamu */
+    margin: 10px 0;
+    font-weight: 800;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+}
+
+.stat-label {
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+}
+
+/* Responsif HP */
+@media screen and (max-width: 600px) {
+    .stat-box {
+        width: 45%; /* Di HP tampil 2 kolom */
+        padding: 20px;
+    }
+    .stat-number {
+        font-size: 1.8rem;
+    }
+}
+
+
+
+
+
+
+/* ========================================================
+   CSS KHUSUS SECTION SOCIAL MEDIA & FOOTER
+   ======================================================== */
+
+.socmed-section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.ajakan {
+    color: #ccc;
+    margin: 20px auto 40px;
+    max-width: 600px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.socmed-wrapper {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.socmed-card {
+    text-decoration: none; /* Hilangin garis bawah link */
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 40px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50px; /* Bentuk kapsul */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    min-width: 280px;
+}
+
+/* Efek Warna Khusus Instagram */
+.socmed-card.ig:hover {
+    border-color: #e1306c;
+    box-shadow: 0 0 20px rgba(225, 48, 108, 0.4);
+    transform: scale(1.1);
+}
+
+/* Efek Warna Khusus TikTok */
+.socmed-card.tt:hover {
+    border-color: #00f2ea;
+    box-shadow: 0 0 20px rgba(0, 242, 234, 0.4);
+    transform: scale(1.1);
+}
+
+.socmed-icon {
+    font-size: 2.5rem;
+}
+
+.socmed-info h3 {
+    color: white;
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.socmed-info p {
+    color: #ffea00; /* Warna kuning biar senada */
+    margin: 5px 0 0 0;
+    font-weight: bold;
+}
+
+/* FOOTER */
+.footer-simple {
+    padding: 40px 20px;
+    border-top: 1px solid #333;
+    text-align: center;
+    color: #666;
+    font-size: 0.9rem;
+    margin-top: 50px;
+}
+
+/* Responsif HP */
+@media screen and (max-width: 600px) {
+    .socmed-card {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* CSS NAVBAR FLOATING GLASSMORPHIS */
+.navbar {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1000px;
+    background: rgba(255, 255, 255, 0.05); /* Efek Transparan */
+    backdrop-filter: blur(15px); /* Efek Blur Kaca */
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    padding: 10px 30px;
+    z-index: 9999; /* Biar selalu di paling depan */
+    transition: 0.3s;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    color: #ffea00;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: 0.3s;
+    opacity: 0.8;
+}
+
+.nav-links a:hover {
+    color: #ffea00;
+    opacity: 1;
+}
+
+/* Biar scroll smooth (halus) pas klik menu */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Responsif buat HP */
+@media screen and (max-width: 768px) {
+    .nav-links {
+        display: none; /* Kita sembunyikan menu di HP agar tidak penuh */
+    }
+    .navbar {
+        width: auto;
+        padding: 10px 20px;
+    }
+}
+
+
+
+
+
+
+
+
+
+/* Biar pas lompat, judulnya gak ketutupan navbar */
+#about, #activities, #schedules, #stats, #contact {
+    scroll-margin-top: 100px;
+}
